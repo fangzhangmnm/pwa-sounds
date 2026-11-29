@@ -28,5 +28,8 @@ jobs:
           if [ -z "$EDGEONE_API_TOKEN" ]; then echo "No EDGEONE_API_TOKEN, skipping EdgeOne"; exit 0; fi
           mkdir site
           rsync -a --exclude .git --exclude .github repo/ site/
-          ls -la site; du -sh site
+          # EdgeOne 单个文件有上限（2026-11-28 实测：24 MiB 的分片能发、32 MB 的整个 sf2 部署失败）→ 超过 24 MiB 的文件在这里切成
+          # <文件名>.part-000、.part-001…（每片 25165824 字节，最后一片是余下的），整文件不传。app 拿不到整文件就按这个约定拼，拼好照样核整文件 sha256。
+          find site -type f -size +25165824c -print0 | while IFS= read -r -d '' f; do split -b 25165824 -d -a 3 "$f" "$f.part-"; rm "$f"; echo "split $f"; done
+          ls -laR site | head -40; du -sh site
           npx -y edgeone@1.7.5 makers deploy site -n pwa-sounds-site -a overseas -e production -t "$EDGEONE_API_TOKEN"

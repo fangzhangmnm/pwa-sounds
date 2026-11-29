@@ -18,7 +18,7 @@ tools/index.py             # 核对 / 补全目录里的字节事实（--write�
 - `id` = `<名字>-<版本或日期>`；**一个 id 的字节永远不变**，新版本 = 新 id（app 和歌钉的是 sha256；这里只是运输）。
 - **进库前许可证由仓主逐条核**（可再分发 + 署名义务写进 `attribution`）；`license.summary` 是给人看的摘要，原文看 `LICENSE.txt`。
 - app 侧：出厂预填这个站的地址、设置里能改（反弃坑）；拿到文件先对 `index.json` 里钉的 sha256 再用；浏览只解析预设表、试听 / 选中时才子集化；**歌里带的是子集，不依赖这个站**。
-- 托管：GitHub Pages（本仓 main 根目录直出，`.nojekyll`）+ 腾讯云 EdgeOne Pages 海外版 `https://sounds.weebpaint.com/`（项目 pwa-sounds-site，`.github/workflows/edgeone.yml` 每次推 main 原样上传；家族 app 默认先试腾讯、再试 GitHub；added by Claude Opus 5.5 2026-11-28）；任何能放静态文件的地方都能镜像，把文件夹拷走即可。
+- 托管：GitHub Pages（本仓 main 根目录直出，`.nojekyll`）+ 腾讯云 EdgeOne Pages 海外版 `https://sounds.weebpaint.com/`（项目 pwa-sounds-site，`.github/workflows/edgeone.yml` 每次推 main 原样上传；家族 app 默认先试腾讯、再试 GitHub；腾讯那份把超过 24 MiB 的文件切成 `<文件名>.part-000`、`.part-001`…（每片 25165824 字节，按序拼回就是原文件；EdgeOne 单文件上限，2026-11-28 实测 32 MB 的 sf2 发不上去），镜像这一份的程序拿不到整文件就照这个约定拼；added by Claude Opus 5.5 2026-11-28）；任何能放静态文件的地方都能镜像，把文件夹拷走即可。
 
 ## 现有素材
 
